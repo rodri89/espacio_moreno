@@ -1,0 +1,6 @@
+node_modules
+dist
+.DS_Store
+_to_delete/
+# originales descargados de Drive (las fotos del sitio son public/img/consultorio-*.jpg)
+public/img/drive-images/

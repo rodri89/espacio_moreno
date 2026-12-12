@@ -1,0 +1,9 @@
+Poné acá las fotos del consultorio (jpg). El sitio las toma automáticamente:
+  hero.jpg          -> portada (horizontal, idealmente 1600x1000)
+  recorrido-1.jpg   -> sala de espera
+  recorrido-2.jpg   -> consultorio 1
+  recorrido-3.jpg   -> consultorio 2
+  recorrido-4.jpg   -> recepción / detalle
+  recorrido-5.jpg   -> detalle
+  recorrido-6.jpg   -> fachada / entrada
+Si falta alguna, se muestra un bloque de color de la marca en su lugar.

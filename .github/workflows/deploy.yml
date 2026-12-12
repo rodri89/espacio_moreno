@@ -1,6 +1,6 @@
 name: Deploy a Hostinger
 
-# Cada push a main compila el sitio y lo publica por FTP en espaciomoreno.com
+# Cada push a main compila el sitio y lo publica por SSH (rsync) en espaciomoreno.com
 on:
   push:
     branches: [main]
@@ -9,6 +9,12 @@ on:
 concurrency:
   group: deploy-hostinger
   cancel-in-progress: true
+
+env:
+  SSH_HOST: 195.179.239.54
+  SSH_PORT: 65002
+  SSH_USER: u895805914
+  REMOTE_DIR: domains/espaciomoreno.com/public_html
 
 jobs:
   deploy:
@@ -24,12 +30,14 @@ jobs:
       - run: npm ci
       - run: npm run build
 
-      - name: Publicar en Hostinger (FTP)
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./dist/
-          # Carpeta del dominio en Hostinger. Si no definís el secret FTP_DIR usa /public_html/
-          server-dir: ${{ secrets.FTP_DIR || '/public_html/' }}
+      - name: Publicar en Hostinger (SSH)
+        env:
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+        run: |
+          sudo apt-get install -y -qq sshpass rsync >/dev/null
+          SSH="ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new"
+          # Evita que un REMOTE_DIR mal escrito termine borrando otra carpeta con --delete
+          sshpass -e $SSH "$SSH_USER@$SSH_HOST" "test -d $REMOTE_DIR" \
+            || { echo "No existe ~/$REMOTE_DIR en el servidor"; exit 1; }
+          sshpass -e rsync -az --delete --exclude .htaccess --exclude .well-known \
+            -e "$SSH" ./dist/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR/"

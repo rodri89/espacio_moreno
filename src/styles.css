@@ -273,3 +273,18 @@ h1 em, h2 em { font-style: italic; font-weight: 400; color: var(--copper); }
   .hero__eyebrow span { display: block; }
   .hero__sep { display: none !important; }
 }
+
+/* ---- Agenda conectada a TurnosOnlineBB ---- */
+.footer a { color: var(--sand); }
+.pcards__msg, .turnos__aviso { font-size: 1rem; margin-bottom: 24px; }
+.pcards__msg a, .turnos__aviso a, .pform__help a { color: var(--copper); }
+.pform__error { color: #a8442a; font-size: .9rem; margin: 8px 0 0; }
+.pform__ok { color: #3c7a4f; font-size: .9rem; margin: 8px 0 0; }
+.linklike { font: inherit; background: none; border: 0; padding: 0; color: var(--copper); text-decoration: underline; cursor: pointer; }
+.chip--mas { border-style: dashed; }
+.booker__aviso ul { margin: 6px 0; padding-left: 18px; }
+.booker__aviso .btn { margin: 6px 0; }
+.resumen--ok { max-width: 560px; display: flex; flex-direction: column; gap: 14px; }
+.resumen--ok .btn { align-self: flex-start; }
+/* honeypot anti-spam: fuera de pantalla, no display:none para que los bots lo completen */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

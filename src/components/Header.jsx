@@ -29,6 +29,7 @@ export default function Header() {
           {LINKS.map(([href, txt]) => (
             <a key={href} href={href} onClick={close}>{txt}</a>
           ))}
+          <a className="btn btn--sm btn--ghost" href={SITE.loginUrl} target="_blank" rel="noreferrer" onClick={close} title="Agenda para profesionales, administración y secretarías">Ingresar</a>
           <a className="btn btn--sm" href="#/turnos" onClick={close}>Reservar turno</a>
         </nav>
       </div>

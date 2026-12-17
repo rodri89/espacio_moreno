@@ -29,6 +29,9 @@ jobs:
 
       - run: npm ci
       - run: npm run build
+        env:
+          # id del consultorio Espacio Moreno en TurnosOnlineBB (Settings → Variables → Actions)
+          VITE_CONSULTORIO_ID: ${{ vars.CONSULTORIO_ID }}
 
       - name: Publicar en Hostinger (SSH)
         env:

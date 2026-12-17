@@ -12,8 +12,12 @@ export const SITE = {
   email: 'hola@espaciomoreno.com.ar',
   // TODO: horarios reales
   horarios: 'Lunes a viernes de 8 a 20 h',
-  // Cuando se conecte la agenda de Salud360 (turnos de pacientes), poner acá la URL.
-  agendaUrl: '',
+  // Agenda de profesionales, administración y secretarias (botón "Ingresar")
+  loginUrl: 'https://salud360.turnosonlinebb.com',
+  // API pública de TurnosOnlineBB: profesionales, horarios libres y reserva de turnos
+  turnosApi: import.meta.env.VITE_TURNOS_API || 'https://turnosonlinebb.com/api/publico',
+  // id del consultorio "Espacio Moreno" en TurnosOnlineBB (tabla consultorios). Mientras sea 0 no se muestra la agenda.
+  consultorioId: Number(import.meta.env.VITE_CONSULTORIO_ID || 0),
 }
 
 export const waLink = (msg) =>
@@ -53,19 +57,9 @@ export const PASOS = [
 ]
 
 // ---- Para pacientes ----
-// TODO: reemplazar por las profesionales reales. "foto" es la ruta en public/img (ej: 'img/profesionales/ana.jpg').
-// Mientras esté vacía se muestra un bloque de la marca.
-export const PROFESIONALES = [
-  { id: 1, nombre: 'Nombre y Apellido', especialidad: 'Especialidad', foto: '' },
-  { id: 2, nombre: 'Nombre y Apellido', especialidad: 'Especialidad', foto: '' },
-  { id: 3, nombre: 'Nombre y Apellido', especialidad: 'Especialidad', foto: '' },
-]
-
-// TODO: reemplazar por las obras sociales reales (en TurnosOnlineBB salen de la tabla de obras sociales)
-export const OBRAS_SOCIALES = ['PARTICULAR', 'OSDE', 'Swiss Medical', 'IPROSS', 'PAMI', 'Galeno', 'Medifé', 'Otra']
-
-// Horarios de ejemplo (la agenda real se conecta después)
-export const HORARIOS_DEMO = ['09:00', '10:00', '11:30', '15:00', '16:30', '18:00']
+// Las profesionales, sus horarios y las obras sociales vienen de TurnosOnlineBB (src/lib/turnosApi.js).
+// Para que una profesional aparezca, en TurnosOnlineBB tiene que tener a Espacio Moreno como consultorio
+// y estar visible para pacientes.
 
 // ---- Galería (fotos en public/img/) ----
 export const RECORRIDO = [
